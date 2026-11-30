@@ -1,4 +1,4 @@
-/* Support the music: while offline, the support link is paused (no dead tap); restored when back online. Sends nothing. */
+/* Support the art: while offline, the support link is paused (no dead tap); restored when back online. Sends nothing. */
 (function () {
   var links = document.querySelectorAll('[data-give-link]');
   function sync() {
