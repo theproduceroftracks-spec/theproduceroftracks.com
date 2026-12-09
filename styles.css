@@ -639,3 +639,13 @@ body.text .storm-sources, body.text .storm-sources details[open] summary { backg
 .free-main{max-width:760px;margin:0 auto;padding:40px 20px 30px}
 .free-lede{font:clamp(18px,4.4vw,22px)/1.5 var(--serif);max-width:34ch}
 .free-page{padding-bottom:env(safe-area-inset-bottom)}
+
+/* Dec 9: Press & airplay (home + album page) */
+.press-airplay{margin:18px 0;padding:16px 18px;border:1px solid #6c6251;border-inline-start:4px solid #dfb67b;background:#20221d;color:#f7efd9}
+.press-airplay .press-kicker{margin:0 0 8px;color:#f0c58b;font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.press-quote{margin:0 0 12px}.press-quote p{margin:0;font-size:1.08em;line-height:1.45;font-style:italic}
+.press-quote footer{margin-top:6px;font-size:.85em;color:#cbbf9f}.press-quote a,.press-list a,.press-line a{color:#f0c58b}
+.press-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92em}
+.press-list li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.press-list time{color:#cbbf9f;min-width:3.6em;font-variant-numeric:tabular-nums}
+.press-line{margin:6px 0 10px;font-style:italic;color:#e8dcc0;font-size:.95em}.press-line a{font-style:normal;white-space:nowrap}
+.album-intro .press-line{grid-column:1/-1}
