@@ -19,11 +19,39 @@ const s=document.createElement('script');s.src='/assets/tpot-measure.js?v=c16163
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:0 5vw;max-width:1420px;color:#f1e8d6;background:radial-gradient(ellipse at 23% 48%,#3b2314,transparent 54%),#0e0d0b;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0;border-bottom:1px solid #ffffff24}a{color:inherit;text-underline-offset:5px}header a:first-child{font:bold 20px Georgia,serif;text-decoration:none}b,em,small{color:#e6b86a}main{display:grid;grid-template-columns:1.03fr 1fr;align-items:center;gap:7vw;padding:5vh 0;min-height:calc(100svh - 160px)}img{width:100%;height:auto;display:block;box-shadow:0 18px 55px #0008}small{font-weight:600;letter-spacing:.17em;font-size:12px;text-transform:uppercase}h1{font:400 clamp(43px,6.35vw,96px)/.99 Georgia,serif;letter-spacing:-.05em;margin:20px 0}p{color:#cfbfa4;max-width:38ch;font-size:1.1rem}audio{width:100%;margin-top:10px;color-scheme:dark}footer{border-top:1px solid #ffffff24;border-bottom:0;font-size:14px;color:#c9bda5}a:focus-visible,audio:focus-visible{outline:3px solid #e6b86a;outline-offset:5px}
 @media(max-width:740px){header,footer{font-size:13px;padding:16px 0}header a:first-child{font-size:16px}main{display:flex;flex-direction:column;gap:22px;padding:24px 0;min-height:0}img{width:min(85vw,42svh,370px)}section{width:100%;max-width:460px}h1{font-size:clamp(42px,12vw,60px);margin:10px 0}p{font-size:16px;margin:12px 0}audio{margin-top:0}footer{flex-wrap:wrap}}
+section{min-width:0}.bar{display:flex;align-items:center;justify-content:space-between;margin:20px 0 8px;border-bottom:1px solid #e6b86a42;padding-bottom:9px;color:#cabda7;font-size:13px}
+#verse{max-height:clamp(154px,24vh,218px);overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#745939 transparent;scrollbar-width:thin;position:relative}
+#verse button{font:clamp(18px,1.5vw,23px)/1.32 Georgia,serif;background:transparent;border:none;text-align:left;color:#c2b6a1;padding:9px 10px 9px 14px;border-left:2px solid transparent;width:100%;cursor:pointer;min-height:44px}
+#verse button:hover{color:white}#verse button[aria-current]{border-color:#f2bc60;color:#ffda8d;background:linear-gradient(90deg,#d9913119,transparent)}#verse button:focus-visible{outline:2px solid #e6b86a;outline-offset:-2px}
 </style></head>
 <body><header><a href="https://theproduceroftracks.com/">The Producer of Tracks<b>.</b></a><a href="https://theproduceroftracks.com/find-me/">FIND ME</a></header>
 <main><img src="cover.jpg" width="1400" height="1400" alt="A mosaic of the Christ child cradled in the roots of a decorated Christmas tree.">
 <section><small>Christmas single &nbsp;·&nbsp; 04:11</small><h1>Come Back<br><em>to the Root</em></h1>
 <p>“You can keep the tree if you want, keep the lights<br>Just don’t trade the Substance for the seasonal hype.”</p>
 <audio id="come-back-to-the-root" aria-label="Play Come Back to the Root by The Producer of Tracks" preload="metadata" controls src="come-back-to-the-root.mp3"> <a href="come-back-to-the-root.mp3">Listen to the song</a></audio>
+<div class="bar"><small>Lyrics</small><span>Tap a line to play from there</span></div>
+<div id="verse" role="group" aria-label="Synced lyrics"></div>
+<script>
+(()=>{
+const cues=[[26.495, 30.049, "Lights on the lawn and the cash registers ring"], [33.133, 36.777, "Another December of plastic and strings"], [39.349, 42.989, "Santa in the window, the wish lists in hand"], [44.936, 49.3, "But the real story started in a foreign land"], [51.833, 54.547, "Not in a mall with the carols on loop"], [57.599, 60.62, "Not in the wrapping or the reindeer on the roof"], [63.489, 68.571, "They sold you the season, they packaged the name"], [69.434, 73.232, "Left the Child in the manger while they cashed in the frame"], [76.311, 80.937, "They took the root and they sold you the fruit"], [82.975, 87.253, "Bright and shiny, but the center’s gone mute"], [88.261, 93.697, "So come back to the root, come back to the Word"], [94.606, 100.119, "The Word that was made flesh, the Word that was heard"], [101.031, 106.033, "By shepherds and fathers who wrote it all down"], [107.109, 112.241, "Before the lights and the snow and the shopping downtown"], [113.925, 118.412, "Research the fathers, read what they said"], [119.878, 124.666, "They didn’t invent Him, they received Him instead"], [126.088, 132.195, "Follow the Christ, not the commercialized myth"], [132.195, 136.884, "Strength is the law, the real Christmas is His"], [139.461, 142.886, "Ignatius, Polycarp, the ones who paid the price"], [142.995, 145.923, "They didn’t sell tinsel, they confessed the Christ"], [145.923, 148.774, "Augustine and Chrysostom, they opened the text"], [149.108, 152.036, "Showed the incarnation was never complex"], [152.204, 155.225, "Not a winter mascot or a list that you check"], [155.318, 158.24, "The eternal Son taking flesh, nothing less"], [158.35, 161.33, "They commercialized the fruit, left the root in the ground"], [161.489, 164.835, "But the early church fathers still pass the truth down"], [166.872, 171.817, "You can keep the tree if you want, keep the lights"], [172.884, 177.966, "Just don’t trade the Substance for the seasonal hype"], [179.467, 184.493, "The Church that began it still points to the same"], [185.622, 190.819, "Name above every name, Jesus, the same"], [192.069, 197.279, "Not Santa, not sales, not the soundtrack they play"], [198.764, 203.985, "The Word became flesh and He still has the say"], [205.409, 210.571, "Come back to the root, come back to the Word"], [211.151, 216.938, "The Word that was made flesh, the Word that was heard"], [218.432, 223.424, "Research the fathers, follow the Christ"], [224.838, 230.24, "Strength is the law, the real Christmas is His"]];
+const a=document.querySelector('audio'), box=document.getElementById('verse');
+let active=-1,hold=0;
+function sync(){
+ const n=cues.findIndex(([s,e])=>a.currentTime>=s && a.currentTime<e);
+ if(n===active)return;
+ box.children[active]?.removeAttribute('aria-current');active=n;
+ const line=box.children[n];
+ if(!line){if(a.currentTime<1)box.scrollTop=0;return}
+ line.setAttribute('aria-current','true');
+ if(performance.now()>hold && !box.matches(':focus-visible') && !box.querySelector(':focus-visible'))box.scrollTo({top:line.offsetTop-(box.clientHeight-line.offsetHeight)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+for(const [s,e,text] of cues){
+ const b=document.createElement('button');b.textContent=text;
+ b.onclick=()=>{hold=0;a.currentTime=s+.001;sync();a.play().catch(()=>{})};box.append(b);
+}
+for(const event of ['wheel','touchmove'])box.addEventListener(event,()=>hold=performance.now()+5000,{passive:true});
+for(const event of ['timeupdate','seeking','seeked','play','ended'])a.addEventListener(event,sync);
+})();
+</script>
 </section></main>
 <footer><span>© ℗ 2026 Shadowline Strategic LLC</span><a href="https://theproduceroftracks.com/">Back to the artist</a></footer></body></html>
