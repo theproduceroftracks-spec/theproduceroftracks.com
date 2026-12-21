@@ -23,12 +23,20 @@ section{min-width:0}.bar{display:flex;align-items:center;justify-content:space-b
 #verse{max-height:clamp(154px,24vh,218px);overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#745939 transparent;scrollbar-width:thin;position:relative}
 #verse button{font:clamp(18px,1.5vw,23px)/1.32 Georgia,serif;background:transparent;border:none;text-align:left;color:#c2b6a1;padding:9px 10px 9px 14px;border-left:2px solid transparent;width:100%;cursor:pointer;min-height:44px}
 #verse button:hover{color:white}#verse button[aria-current]{border-color:#f2bc60;color:#ffda8d;background:linear-gradient(90deg,#d9913119,transparent)}#verse button:focus-visible{outline:2px solid #e6b86a;outline-offset:-2px}
+#support{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:12px 0 0;color:#cbbb9e;font-size:13px;line-height:1.4}
+#support a{display:inline-flex;align-items:center;gap:10px;padding:0 16px;min-height:44px;border:1px solid #af874e;border-radius:30px;text-decoration:none;color:#ffda8d;font-weight:600;font-size:14px}
+#support a:hover,#support a:focus-visible{background:#ffda8d;color:#21170d}
+@media(max-width:490px){#support{display:grid;justify-items:start;gap:7px}#support br{display:none}}
 </style></head>
 <body><header><a href="https://theproduceroftracks.com/">The Producer of Tracks<b>.</b></a><a href="https://theproduceroftracks.com/find-me/">FIND ME</a></header>
 <main><img src="cover.jpg" width="1400" height="1400" alt="A mosaic of the Christ child cradled in the roots of a decorated Christmas tree.">
 <section><small>Christmas single &nbsp;·&nbsp; 04:11</small><h1>Come Back<br><em>to the Root</em></h1>
 <p>“You can keep the tree if you want, keep the lights<br>Just don’t trade the Substance for the seasonal hype.”</p>
 <audio id="come-back-to-the-root" aria-label="Play Come Back to the Root by The Producer of Tracks" preload="metadata" controls src="come-back-to-the-root.mp3"> <a href="come-back-to-the-root.mp3">Listen to the song</a></audio>
+<aside id="support" aria-label="Optional artist support">
+<a href="https://buy.stripe.com/4gM6oz1Vc7uD8Uq6ga7Vm00" data-give-link target="_blank" rel="noopener noreferrer" aria-label="Support the artist on Stripe (opens in a new tab)">Support the artist <span aria-hidden="true">↗</span></a>
+<span>Optional, one-time support. <br>Received by Shadowline Strategic.</span>
+</aside>
 <div class="bar"><small>Lyrics</small><span>Tap a line to play from there</span></div>
 <div id="verse" role="group" aria-label="Synced lyrics"></div>
 <script>
