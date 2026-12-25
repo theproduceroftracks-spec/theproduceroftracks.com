@@ -6,8 +6,9 @@
    - A new version waits until the visitor taps "Refresh" (no surprise reloads while someone is listening).
    Rollback: deploy the previous files with a NEW CACHE_VERSION, or ship a kill-switch sw.js (see README). */
 var PREFIX = 'tpot-world-';
-var CACHE_VERSION = PREFIX + 'v58-companion-vnOIC';
+var CACHE_VERSION = PREFIX + 'v59-background-audio';
 var SHELL = [
+  './assets/playback.js',
   './', './index.html', './bid-me-come/', './find-me/', './find-me/album.css', './find-me/album.js', './find-me/lyrics.js', './find-me/lyric-cues.json', './find-me/story.js', './find-me/press.js', './find-me/story.css', './styles.css', './app.js', './world.js', './manifest.webmanifest', './assets/tpot-measure.js',
   './assets/bid-me-come.jpg', './assets/the-floor-moved.jpg', './assets/find-me.jpg', './assets/find-me-cover.jpg', './assets/doorway.jpg',
   './well/', './well/well.css', './well/well.js', './well/scene.js', './well/scene/phone-down.webp', './assets/tpot-scene.js',

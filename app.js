@@ -162,9 +162,6 @@
   ['pause', 'ended'].forEach(function (event) {
     stormExcerpt.addEventListener(event, updateStormMusicControl);
   });
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) stormExcerpt.pause();
-  });
   window.addEventListener('pagehide', function () { stormExcerpt.pause(); });
   document.addEventListener('click', function (event) {
     if (document.body.classList.contains('text') || lastView === 'storm' || event.button !== 0 ||
