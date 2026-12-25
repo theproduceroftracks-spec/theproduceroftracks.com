@@ -167,7 +167,6 @@
   track.addEventListener('ended', () => soundState(false));
   track.addEventListener('timeupdate', lyric);
   window.addEventListener('pagehide', () => track.pause());
-  document.addEventListener('visibilitychange', () => { if (document.hidden) track.pause(); });
   render();
   if (current === 'roof') playExcerpt();
 })();
