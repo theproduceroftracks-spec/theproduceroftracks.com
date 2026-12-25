@@ -318,6 +318,11 @@
 
   tracks[0].setAttribute('aria-current', 'true');
   updateMediaMetadata();
+  const target = /^#listen-(2|8)$/.exec(location.hash);
+  if (target) document.addEventListener('DOMContentLoaded', () => {
+    select(Number(target[1]) - 1, 'tracklist');
+    showListeningView();
+  }, { once: true });
   playAlbum.hidden = false;
   emit('album_page_view');
 })();
