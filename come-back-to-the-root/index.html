@@ -33,7 +33,24 @@ section{min-width:0}.bar{display:flex;align-items:center;justify-content:space-b
 <main><img src="cover.jpg" width="1400" height="1400" alt="A mosaic of the Christ child cradled in the roots of a decorated Christmas tree.">
 <section><small>Christmas single &nbsp;·&nbsp; 04:11</small><h1>Come Back<br><em>to the Root</em></h1>
 <p>“You can keep the tree if you want, keep the lights<br>Just don’t trade the Substance for the seasonal hype.”</p>
-<audio id="come-back-to-the-root" aria-label="Play Come Back to the Root by The Producer of Tracks" preload="metadata" controls src="come-back-to-the-root.mp3"> <a href="come-back-to-the-root.mp3">Listen to the song</a></audio>
+<audio id="come-back-to-the-root" aria-label="Play Come Back to the Root by The Producer of Tracks" preload="metadata" controls playsinline><source src="come-back-to-the-root.mp3" type="audio/mpeg"><source src="root-e5.m4a" type="audio/mp4"> <a href="come-back-to-the-root.mp3">Listen to the song</a></audio>
+<div id="audio-help" hidden role="status">Playback interrupted. <button id="retry" type="button">Try again</button> or <a href="root-e5.m4a">open audio directly</a>.</div>
+<script>
+(()=>{
+ const a=document.querySelector('audio'), help=document.querySelector('#audio-help');
+ const last=a.querySelector('source:last-of-type');
+ const show=()=>{help.hidden=false};
+ last.addEventListener('error',show);
+ a.addEventListener('error',show);
+ a.addEventListener('playing',()=>{help.hidden=true});
+ document.querySelector('#retry').onclick=()=>{
+   const t=a.currentTime;
+   a.src=a.currentSrc.endsWith('.m4a')?'come-back-to-the-root.mp3':'root-e5.m4a';
+   if(t>0)a.addEventListener('loadedmetadata',()=>{a.currentTime=t},{once:true});
+   a.play().catch(show);
+ };
+})();
+</script>
 <aside id="support" aria-label="Optional artist support">
 <a href="https://buy.stripe.com/4gM6oz1Vc7uD8Uq6ga7Vm00" data-give-link target="_blank" rel="noopener noreferrer" aria-label="Support the artist on Stripe (opens in a new tab)">Support the artist <span aria-hidden="true">↗</span></a>
 <span>Optional, one-time support. <br>Received by Shadowline Strategic.</span>
@@ -56,7 +73,7 @@ function sync(){
 }
 for(const [s,e,text] of cues){
  const b=document.createElement('button');b.textContent=text;
- b.onclick=()=>{hold=0;a.currentTime=s+.001;sync();a.play().catch(()=>{})};box.append(b);
+ b.onclick=()=>{hold=0;a.currentTime=s+.001;sync();a.play().catch(e=>{if(e.name!=="AbortError")document.querySelector("#audio-help").hidden=false})};box.append(b);
 }
 for(const event of ['wheel','touchmove'])box.addEventListener(event,()=>hold=performance.now()+5000,{passive:true});
 for(const event of ['timeupdate','seeking','seeked','play','ended'])a.addEventListener(event,sync);
